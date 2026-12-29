@@ -16,7 +16,7 @@ Apresentação em slides (PT/EN) disponível em [`Fraude/Reports/`](./Fraude/Rep
 
 Análise exploratória sobre evasão de clientes: segmentação RFM, funil de conversão e investigação de causas de churn.
 
-Principais achados: 5 segmentos de cliente via RFM; queda de 60,49% no funil de conversão; efeito Pareto confirmado — 75,45% da receita concentrada na parcela mais valiosa da base de clientes.
+Principais achados: 5 segmentos de cliente via RFM; queda de 60,49% no funil de conversão; efeito Pareto confirmado — 75,45% dos cancelamentos concentrados em três motivos: preço, falta de conteúdo novo e problemas técnicos.
 
 ## Tecnologias
 
