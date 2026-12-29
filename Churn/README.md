@@ -48,7 +48,6 @@ Causas de Churn (Pareto): Mapeamos que Preço, Falta de Conteúdo Novo e Bugs T�
 A estrutura de diretórios do projeto foi organizada da seguinte forma:
 ```
 ├── README.md 
-├── models
 ├── notebooks 
 ├── reports
 │ └── figures 
