@@ -1,59 +1,51 @@
-# [Diagnostico de Churn]
+# Diagnóstico de Churn
 
+## 📌 Visão geral
 
-## 📌 Visão Geral
-Este projeto visa analisar o perfil dos usuarios que deixam de utilizar a plataforma e o seu motivo para isso.
+Este projeto analisa o perfil dos usuários que deixam de utilizar a plataforma de assinaturas e os motivos da saída.
 
-📄 [Veja o template da apresentação](https://github.com/IghorCaetano/Caetano/blob/main/Churn/reports/figures/Apresentacao_Diagnostico_Churn_Onboarding.pptx)
+📄 [Apresentação](./reports/figures/Apresentacao_Diagnostico_Churn_Onboarding.pptx)
 
-📄 [Veja o template do notebook](https://github.com/IghorCaetano/Caetano/blob/main/Churn/notebooks/Estatistica%20I.ipynb)
+📄 [Notebook](./notebooks/Estatistica%20I.ipynb)
 
-## 💼 Entendimento do Negócio
+## 💼 Entendimento do negócio
 
-**Tipos de Análise Realizados:**
+**Resultados da análise:**
 - Confirmamos o NPS como sinalizador precoce robusto de insatisfação.
-- Segmentamos os assinantes em 5 grupos estratégicos para orientar réguas de relacionamento
+- Segmentamos os assinantes em 5 grupos estratégicos para orientar réguas de relacionamento.
 
-  
-**Principais Indicadores Chave de Desempenho:**
-- Causas de Churn (Pareto)
-- NPS como Farol
+**Principais indicadores:**
+- Causas de churn (Pareto)
+- NPS como farol
 
-## 📊 Análise do Modelo Atual
+## 📊 Preparação dos dados
 
-Analisamos as taxas de churn dos clientes e aonde acontecem com maior frequência e seus motivos.
+Analisamos as taxas de churn dos clientes, onde elas são mais altas e quais são os motivos.
 
+_Consideração importante:_ os dados são anônimos para proteger a privacidade dos usuários.
 
-_Considerações Importantes:_
-1. Os dados são anônimos para proteger a privacidade dos usuários.
-   
-_Etapas do Pré-processamento no Pipeline:_
-1. Normalização dos Dados
-2. Tratamento de Valores Ausentes
-3. Codificação de Variáveis Categóricas
+_Etapas do pré-processamento:_
+1. Padronização das categorias de plano e canal de aquisição
+2. Tratamento de valores ausentes e inválidos (região preenchida com `?`)
+3. Remoção de idades e datas inconsistentes
+4. Correção de valores mensais com erro de escala
 
-## 🤖 Modelagem e Avaliação
+## 🤖 Métodos utilizados
 
-Utilizamos Modelo RFM Ativo, Cohort de Safras, entre outros.
+Segmentação RFM da base ativa, cohort por safra, Pareto dos motivos de cancelamento e funil de conversão.
 
+## 📈 Insights e conclusões
 
-## 📈 Insights e Conclusões
+- **Funil:** identificamos o maior gargalo na etapa `assinou_plano`, em que perdemos 60,49% dos usuários que assistem à primeira aula.
+- **Causas de churn (Pareto):** preço, falta de conteúdo novo e problemas técnicos explicam 75,45% dos cancelamentos.
 
-Identificamos o maior gargalo operacional do produto na etapa de assinou_plano, onde perdemos 60,49% do tráfego que assiste à primeira aula antes de efetivar o pagamento.
-
-Causas de Churn (Pareto): Mapeamos que Preço, Falta de Conteúdo Novo e Bugs Técnicos explicam 75,45% de toda a evasão.
-
-## 📜 Estrutura do Projeto
-
-A estrutura de diretórios do projeto foi organizada da seguinte forma:
-```
-├── README.md 
-├── notebooks 
-├── reports
-│ └── figures 
-│    └── Apresentacao_Diagnostico_Churn_Onboarding.ppt
-├── requirements.txt
+## 📜 Estrutura do projeto
 
 ```
-
-
+├── README.md
+├── notebooks
+│   └── Estatistica I.ipynb
+└── reports
+    └── figures
+        └── Apresentacao_Diagnostico_Churn_Onboarding.pptx
+```

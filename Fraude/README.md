@@ -4,7 +4,7 @@ Case prático da pós-graduação em Ciência de Dados, resolvido inteiramente e
 
 ## Dados
 
-A base original é composta por 6 tabelas (diagrama completo em [`estrutura_tabelas_projeto_fraude.html`](./estrutura_tabelas_projeto_fraude.html)):
+A base original é composta por 6 tabelas (diagrama completo em [`Assets/diagrama_er.png`](./Assets/diagrama_er.png)):
 
 - **transacoes** — grão da análise: 1 linha por transação (valor, data, país, produto, documentos entregues, canal de venda, flag de teste).
 - **scores_comportamentais**, **scores_financeiros**, **scores_modelo** — 1:1 com `transacoes`, cada uma com um subconjunto dos 10 scores do case, mais o score do modelo de fraude (`score_fraude_modelo`) e o rótulo real (`fraude`).
@@ -16,17 +16,17 @@ Volume original: 150.200 transações, das quais 200 são linhas de teste (`is_t
 
 ### Parte 1 — Construção da ABT
 
-- [`01_validacao_tabelas.sql`](./01_validacao_tabelas.sql): validação prévia — confirma relação 1:1 entre `transacoes` e as 3 tabelas de score (via `COUNT` vs. `COUNT DISTINCT`) e testa integridade referencial de `pais` contra `dim_paises`, identificando valores nulos antes de decidir o tipo de `JOIN`.
-- [`02_construcao_abt.sql`](./02_construcao_abt.sql): une as 4 tabelas no grão de transação, remove as 200 linhas de teste e materializa `abt_fraude` com as 20 colunas-alvo do case. Critério de aceite validado: 150.000 linhas × 20 colunas.
+- [`01_validacao_tabelas.sql`](./SQL/01_validacao_tabelas.sql): validação prévia — confirma relação 1:1 entre `transacoes` e as 3 tabelas de score (via `COUNT` vs. `COUNT DISTINCT`) e testa integridade referencial de `pais` contra `dim_paises`, identificando valores nulos antes de decidir o tipo de `JOIN`.
+- [`02_construcao_abt.sql`](./SQL/02_construcao_abt.sql): une as 4 tabelas no grão de transação, remove as 200 linhas de teste e materializa `abt_fraude` com as 20 colunas-alvo do case. Critério de aceite validado: 150.000 linhas × 20 colunas.
 
 ### Parte 2 — Análise exploratória (método livre)
 
-Sem um alvo fixo de antemão — a investigação segue 4 perguntas-guia do próprio enunciado do case: qual o tamanho do problema, onde ele se concentra, se o que já existe (modelo e classificação de risco) funciona, e o que fazer a partir disso. Os 7 itens estão documentados, com query e conclusão, em [`03_queries_analiticas.sql`](./03_queries_analiticas.sql).
+Sem um alvo fixo de antemão — a investigação segue 4 perguntas-guia do próprio enunciado do case: qual o tamanho do problema, onde ele se concentra, se o que já existe (modelo e classificação de risco) funciona, e o que fazer a partir disso. Os 7 itens estão documentados, com query e conclusão, em [`03_queries_analiticas.sql`](./SQL/03_queries_analiticas.sql).
 
 ## Principais achados
 
 1. **Tamanho do problema** — 150.000 transações, 5% de fraude (7.500 casos), R$ 547 mil expostos.
-2. **País e região** — Brasil concentra 75% do volume e também lidera em taxa de fraude (5,52%).
+2. **País e região** — Brasil concentra 74% do volume e também lidera em taxa de fraude (5,52%).
 3. **Risco cadastrado vs. realidade** — a classificação de risco pré-cadastrada (baixo/médio/alto) praticamente não discrimina: todas as faixas ficam entre 4,74% e 5,21%.
 4. **Faixa de valor** — transações acima de R$150 são minoria em volume, mas concentram 62% de todo o valor exposto à fraude.
 5. **Evolução temporal** — pequena redução de março para abril/2020, mas a base cobre só 2 meses — dado insuficiente para falar em tendência.
@@ -37,4 +37,5 @@ Sem um alvo fixo de antemão — a investigação segue 4 perguntas-guia do pró
 
 Os achados da Parte 2 também estão resumidos em formato de slides, em português e inglês:
 
-- [`Diagnostico_Fraude_PT.pptx`](./Diagnostico_Fraude_PT.pptx)
+- [`Diagnostico_Fraude_PT.pptx`](./Reports/Diagnostico_Fraude_PT.pptx)
+- [`Fraud_Diagnosis_EN.pptx`](./Reports/Fraud_Diagnosis_EN.pptx)
