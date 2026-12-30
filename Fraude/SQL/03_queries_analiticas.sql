@@ -252,8 +252,9 @@ ORDER BY decil;
 
    (taxa de fraude geral da base, pro contexto: 5.0% — item 1)
 
-   Conclusão: o modelo separa muito bem o topo (decis 8, 9 e 10 sobem de
-   forma consistente e ficam bem acima da média geral) e apresenta
+   Conclusão: o modelo separa bem o topo (decis 8, 9 e 10 sobem de
+   forma consistente: o 8 fica pouco acima da média geral, e o 9 e o
+   10, muito acima) e apresenta
    resultados não monotônicos no meio (decis 1 a 7 não seguem um
    crescimento esperado — o decil 1, por exemplo, tem taxa maior que
    os decis 4 a 7).
