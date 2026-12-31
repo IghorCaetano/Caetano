@@ -151,9 +151,12 @@ ORDER BY ano, EXTRACT(MONTH FROM data_compra);
    fraudes, 282179.80+265091.32 = 547271.12 de valor exposto — bate
    exatamente com o panorama geral (item 1).
 
-   Conclusão: houve redução no número de transações e de fraudes de
-   março para abril de 2020 (taxa caiu de 5.04% pra 4.96%, abaixo do
-   limiar de 5% usado como referência). Porém, a base cobre apenas
+   Conclusão: os totais de abril são menores, mas os meses estão
+   incompletos: março tem 24 dias (8 a 31) e abril tem 21 (1 a 21).
+   Por dia, as transações subiram (de 3207 pra 3478) e as fraudes
+   também (de 162 pra 173). Não há informação sobre os dias ausentes.
+   A taxa de fraude caiu de 5.04% pra 4.96%, abaixo do limiar de 5%
+   usado como referência. Porém, a base cobre apenas
    esses dois meses — não é viável extrair tendência ou sazonalidade
    de uma série temporal com só 2 pontos; o correto é reportar isso
    como uma comparação pontual entre os dois meses disponíveis, não
