@@ -33,6 +33,10 @@ Sem um alvo fixo de antemão — a investigação segue 4 perguntas-guia do pró
 6. **Entrega de documentos** — ausência total de documentos eleva o risco a mais de 3x a média; de forma contraintuitiva, entregar especificamente o documento 2 está associado a mais fraude, não menos.
 7. **Avaliação do modelo (`score_fraude_modelo`)** — via decis: o modelo discrimina bem apenas na cauda mais alta de risco (decis 8 a 10); do decil 1 ao 7 o comportamento não é monotônico.
 
+## Recomendação
+
+Priorizar a revisão das transações acima de R$ 150, pelo impacto direto no caixa. Elas são 5,4% do volume e concentram 62% do valor exposto. Limite: cobrem 12% dos casos de fraude, então as de valor menor precisam de uma segunda etapa.
+
 ## Apresentação
 
 Os achados da Parte 2 também estão resumidos em formato de slides, em português e inglês:
